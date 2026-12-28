@@ -1,0 +1,32 @@
+<div class="formulario">
+  <h2>Agregar nuevo curso</h2>
+
+  <label>Nombre del curso:</label>
+  <input
+    type="text"
+    [(ngModel)]="nombre"
+    placeholder="Ej. Angular"
+  >
+
+  <label>Docente:</label>
+  <input
+    type="text"
+    [(ngModel)]="docente"
+    placeholder="Ej. Juan Pérez"
+  >
+
+  <label>Cupos:</label>
+  <input
+    type="number"
+    [(ngModel)]="cupos"
+    min="1"
+    placeholder="Ej. 5"
+  >
+
+  <button
+    (click)="guardarCurso()"
+    [disabled]="!nombre.trim() || !docente.trim() || cupos === null || cupos < 1"
+  >
+    Guardar curso
+  </button>
+</div>

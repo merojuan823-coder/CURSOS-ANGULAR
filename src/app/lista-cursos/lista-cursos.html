@@ -1,5 +1,10 @@
-
 <h1>Plataforma de Cursos</h1>
+
+<app-formulario-curso
+  (cursoCreado)="agregarCurso($event)"
+/>
+
+<h2>Total de cursos: {{ cursos.length }}</h2>
 
 <div class="contenedor-cursos">
 
@@ -7,7 +12,10 @@
     <app-tarjeta-curso
       [curso]="curso"
       (inscripcion)="inscribirse($event)"
+      (eliminar)="eliminarCurso($event)"
     />
+  } @empty {
+    <p>¡No hay cursos disponibles!</p>
   }
 
 </div>

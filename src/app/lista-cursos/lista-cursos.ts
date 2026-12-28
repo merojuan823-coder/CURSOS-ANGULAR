@@ -1,11 +1,11 @@
-
 import { Component } from '@angular/core';
 import { TarjetaCurso } from '../tarjeta-curso/tarjeta-curso';
+import { FormularioCurso } from '../formulario-curso/formulario-curso';
 
 @Component({
   selector: 'app-lista-cursos',
   standalone: true,
-  imports: [TarjetaCurso],
+  imports: [TarjetaCurso, FormularioCurso],
   templateUrl: './lista-cursos.html',
   styleUrl: './lista-cursos.css'
 })
@@ -26,5 +26,14 @@ export class ListaCursos {
     }
   }
 
-}
+  agregarCurso(curso: any) {
+    curso.id = Date.now();
+    curso.icono = '📚';
+    this.cursos.push(curso);
+  }
 
+  eliminarCurso(id: number) {
+    this.cursos = this.cursos.filter(curso => curso.id !== id);
+  }
+
+}
