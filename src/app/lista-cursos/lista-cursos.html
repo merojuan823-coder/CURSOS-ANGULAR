@@ -1,0 +1,13 @@
+
+<h1>Plataforma de Cursos</h1>
+
+<div class="contenedor-cursos">
+
+  @for (curso of cursos; track curso.id) {
+    <app-tarjeta-curso
+      [curso]="curso"
+      (inscripcion)="inscribirse($event)"
+    />
+  }
+
+</div>

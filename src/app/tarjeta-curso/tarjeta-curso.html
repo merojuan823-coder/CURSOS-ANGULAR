@@ -1,0 +1,18 @@
+
+<div class="tarjeta">
+  <h2>{{ curso.icono }} {{ curso.nombre }}</h2>
+
+  <p><strong>Docente:</strong> {{ curso.docente }}</p>
+
+  <p><strong>Cupos disponibles:</strong> {{ curso.cupos }}</p>
+
+  @if (inscrito) {
+    <p class="exito">🎉 ¡Felicidades! Te has inscrito correctamente.</p>
+  } @else if (curso.cupos > 0) {
+    <button (click)="inscribirse()">
+      Inscribirse
+    </button>
+  } @else {
+    <p class="agotado">¡Cupos agotados!</p>
+  }
+</div>
